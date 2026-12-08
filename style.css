@@ -1,0 +1,325 @@
+
+/* General Settings */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --color-ink: #25243b;
+    --color-muted: #5f6174;
+    --color-primary: #6554d9;
+    --color-primary-dark: #5140c2;
+    --color-surface: #ffffff;
+    --color-background: #f4f5fb;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 85px;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background-color: var(--color-background);
+    color: var(--color-ink);
+    line-height: 1.6;
+}
+
+/* Navigation Bar */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: var(--color-ink);
+    padding: 16px 6%;
+    box-shadow: 0 4px 18px rgba(24, 23, 48, 0.14);
+}
+
+nav {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+}
+
+.logo {
+    color: var(--color-surface);
+    letter-spacing: 0.3px;
+}
+
+nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    list-style: none;
+    gap: 6px;
+}
+
+nav ul li a {
+    display: block;
+    color: #f3f2ff;
+    text-decoration: none;
+    padding: 8px 11px;
+    border-radius: 8px;
+    transition: background-color 180ms ease, color 180ms ease;
+}
+
+nav ul li a:hover,
+nav ul li a:focus-visible {
+    color: white;
+    background-color: rgba(162, 155, 254, 0.2);
+}
+
+/* Home Section */
+#home {
+    max-width: 1200px;
+    min-height: 76vh;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(32px, 6vw, 76px);
+    padding: 72px 8%;
+    text-align: left;
+    background: radial-gradient(circle at 15% 20%, #e7e3ff 0, transparent 38%),
+        linear-gradient(135deg, #f8f8ff, #f0effb);
+}
+
+.home-content h1 {
+    max-width: 650px;
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    line-height: 1.1;
+    color: var(--color-primary);
+    letter-spacing: -1.5px;
+}
+
+.home-content h2 {
+    margin: 12px 0;
+    font-size: clamp(1.25rem, 2.5vw, 1.7rem);
+}
+
+.home-content p {
+    max-width: 500px;
+    color: var(--color-muted);
+    margin-bottom: 24px;
+}
+
+.profile-image {
+    width: clamp(220px, 30vw, 340px);
+    aspect-ratio: 1;
+    object-fit: cover;
+    border: 7px solid white;
+    border-radius: 24px;
+    box-shadow: 0 18px 45px rgba(48, 39, 114, 0.2);
+}
+
+.btn {
+    display: inline-block;
+    background-color: var(--color-primary);
+    color: white;
+    padding: 12px 25px;
+    text-decoration: none;
+    border-radius: 9px;
+    font-weight: 600;
+    box-shadow: 0 7px 16px rgba(101, 84, 217, 0.22);
+    transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.btn:hover,
+.btn:focus-visible {
+    background-color: var(--color-primary-dark);
+    transform: translateY(-2px);
+}
+
+/* General Section Design */
+section {
+    padding: 76px 8%;
+    text-align: center;
+}
+
+section h2 {
+    font-size: clamp(1.8rem, 3vw, 2.25rem);
+    line-height: 1.2;
+    margin-bottom: 32px;
+}
+
+section h2::after {
+    content: "";
+    display: block;
+    width: 48px;
+    height: 4px;
+    margin: 13px auto 0;
+    border-radius: 99px;
+    background-color: var(--color-primary);
+}
+
+/* About Section */
+#about {
+    background-color: var(--color-surface);
+}
+
+#about p {
+    max-width: 700px;
+    margin: 12px auto;
+    color: var(--color-muted);
+}
+
+/* Skills Section */
+.skills-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 38px;
+}
+
+.skill {
+    background-color: var(--color-surface);
+    color: var(--color-primary-dark);
+    border: 1px solid #e4e0ff;
+    padding: 13px 22px;
+    border-radius: 999px;
+    font-weight: 600;
+    box-shadow: 0 5px 16px rgba(37, 36, 59, 0.06);
+}
+
+#skills > h2:not(:first-child) {
+    margin-top: 8px;
+}
+
+/* Projects Section */
+#projects {
+    background-color: var(--color-surface);
+}
+
+.project-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.project {
+    background-color: var(--color-background);
+    padding: 28px;
+    width: 270px;
+    border: 1px solid #e9e9f2;
+    border-radius: 14px;
+    text-align: left;
+    transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.project:hover,
+.achievement:hover,
+.goal:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 28px rgba(37, 36, 59, 0.1);
+}
+
+.project h3 {
+    color: var(--color-primary);
+    margin-bottom: 10px;
+}
+
+/* Achievements and Learning Goals */
+#achievements,
+#learning-goals {
+    background-color: var(--color-background);
+}
+
+.achievement-container,
+.goal-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.achievement,
+.goal {
+    background-color: var(--color-surface);
+    padding: 26px;
+    width: 280px;
+    border: 1px solid #e9e9f2;
+    border-radius: 14px;
+    text-align: left;
+    transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.achievement h3,
+.goal h3 {
+    color: var(--color-primary);
+    margin-bottom: 10px;
+}
+
+.achievement p,
+.goal p {
+    color: var(--color-muted);
+}
+
+/* Footer */
+footer {
+    background-color: var(--color-ink);
+    color: #f3f2ff;
+    text-align: center;
+    padding: 22px;
+}
+
+/* Responsive Design */
+@media (max-width: 800px) {
+    header {
+        padding: 14px 5%;
+    }
+
+    nav {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    nav ul {
+        justify-content: center;
+    }
+
+    #home {
+        min-height: auto;
+    }
+}
+
+@media (max-width: 600px) {
+    #home {
+        flex-direction: column;
+        text-align: center;
+        padding: 54px 7%;
+    }
+
+    .profile-image {
+        width: min(72vw, 280px);
+    }
+
+    .home-content h1 {
+        letter-spacing: -0.8px;
+    }
+
+    section {
+        padding: 58px 6%;
+    }
+
+    .project,
+    .achievement,
+    .goal {
+        width: min(100%, 360px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
